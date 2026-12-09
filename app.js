@@ -13,10 +13,15 @@
       .replace(/"/g, '&quot;');
   }
 
+  function repoUrl(prog) {
+    const owner = (orgInput && orgInput.value.trim()) || '<GITHUB_OWNER>';
+    return `https://github.com/${owner}/${prog.slug}`;
+  }
+
   function releaseUrl(prog) {
     const owner = (orgInput && orgInput.value.trim()) || '<GITHUB_OWNER>';
     if (prog.status === 'pending') {
-      return `https://github.com/${owner}/${prog.slug}/releases (원본 ZIP 확보 후 연결)`;
+      return '공개 보류 — 권리 확인 후 연결';
     }
     return `https://github.com/${owner}/${prog.slug}/releases/download/v${prog.version}/${prog.zipName}`;
   }
@@ -38,6 +43,9 @@
           <span class="tag">${esc(p.tests)}</span>
         </div>
         <p style="margin:0; font-size:13.5px; color:var(--muted);">${esc(p.summary)}</p>
+        ${p.status === 'ready'
+          ? `<div class="meta-row"><a class="tag" href="${esc(repoUrl(p))}" target="_blank" rel="noopener">GitHub 저장소</a><a class="tag" href="${esc(releaseUrl(p))}" rel="noopener">v${esc(p.version)} 다운로드</a></div>`
+          : `<div class="meta-row"><span class="tag">공개 보류</span></div>`}
         <ul>${p.features.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
         <div class="unverified-note"><strong>미검증 / 주의:</strong> ${esc(p.unverified)}</div>
         <details class="spec-details">
@@ -49,7 +57,7 @@
           <div style="margin-top:8px;">
             <div><strong>macOS / Linux:</strong> <code>${esc(p.installUnix)}</code></div>
             <div style="margin-top:4px;"><strong>Windows:</strong> <code>${esc(p.installWin)}</code></div>
-            <div style="margin-top:8px;"><strong>향후 Release 자산 URL 규격:</strong></div>
+            <div style="margin-top:8px;"><strong>Release 자산 URL:</strong></div>
             <div class="sha-box">${esc(releaseUrl(p))}</div>
             <div><strong>패키지 파일 / 용량:</strong> ${esc(p.zipName)} (${esc(p.size)})</div>
             <div><strong>SHA-256:</strong></div>
