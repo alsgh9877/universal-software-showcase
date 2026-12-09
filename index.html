@@ -13,7 +13,7 @@
         <div class="brand-badge">US</div>
         <div>
           <h1>Universal Software Suite</h1>
-          <p>Local-First · Privacy-Preserving · Open-Source Public Release Prep</p>
+          <p>Local-First · Privacy-Preserving · Open-Source</p>
         </div>
       </div>
       <div class="header-controls">
@@ -31,12 +31,12 @@
       <div class="hero-box">
         <h2>로컬 우선 범용 소프트웨어 공개판 포트폴리오</h2>
         <p>
-          개인 데이터·인증정보·내부 주소를 완전히 제거하고 합성 예제와 자동 테스트를 갖춘 범용 오픈소스 패키지 7종(6종 공개 준비 완료, 1종 원본 ZIP 미수령 표시)을 한곳에서 확인합니다.
-          본 사이트는 GitHub Pages 정적 배포용으로 제작되었으며, 실제 공개는 사용자 승인 후 진행됩니다.
+          개인 데이터·인증정보·내부 주소를 완전히 제거하고 합성 예제와 자동 테스트를 갖춘 범용 오픈소스 프로젝트를 한곳에서 확인합니다. 공개된 프로젝트는 카드의 링크로 GitHub 저장소와 Release ZIP에 바로 연결됩니다.
+          각 저장소는 개별 GitHub 저장소로 공개되며, 공개 보류 항목은 권리 확인 후 연결합니다.
         </p>
         <div class="kpi-row">
-          <div class="kpi"><div class="val">6 / 7</div><div class="lbl">공개 ZIP 패키징 완료 (1종 미수령)</div></div>
-          <div class="kpi"><div class="val">61 / 61</div><div class="lbl">Linux 회귀 테스트 통과 (6개 합계)</div></div>
+          <div class="kpi"><div class="val" id="kpi-public">-</div><div class="lbl">GitHub 공개 (Release ZIP 연결)</div></div>
+          <div class="kpi"><div class="val">CI</div><div class="lbl">저장소별 GitHub Actions 자동 테스트</div></div>
           <div class="kpi"><div class="val">0건</div><div class="lbl">개인정보 · 사설 IP · 인증키 잔존</div></div>
           <div class="kpi"><div class="val">MIT</div><div class="lbl">기본 라이선스 (+ 서드파티 고지)</div></div>
         </div>
@@ -48,7 +48,7 @@
         <button class="filter-btn" data-filter="web">정적 웹앱 / 로컬 ZIP (1)</button>
         <button class="filter-btn" data-filter="desktop">Python / Windows Portable (1)</button>
         <button class="filter-btn" data-filter="python">Python 패키지 · CLI · 웹 UI (2)</button>
-        <button class="filter-btn" data-filter="pending">원본 미수령 (1)</button>
+        <button class="filter-btn" data-filter="pending">공개 보류</button>
       </div>
 
       <div id="program-grid" class="grid"></div>
@@ -81,7 +81,7 @@ Get-FileHash .\universal-web-collector-watcher-v1.0.0-public.zip -Algorithm SHA2
             <td>1단계: 통합 패키징</td>
             <td>Gemini</td>
             <td>개인정보 정제, 공통 공개 규격, Linux 회귀 테스트, 소개 사이트 및 HANDOVER 작성</td>
-            <td>완료 (6종 준비 / 1종 미수령)</td>
+            <td>완료</td>
           </tr>
           <tr>
             <td>2단계: Windows 독립 검증</td>
@@ -102,7 +102,7 @@ Get-FileHash .\universal-web-collector-watcher-v1.0.0-public.zip -Algorithm SHA2
 
   <footer>
     <div class="container">
-      Universal Software Public Release Prep (2026-12-09) · MIT License · 외부 CDN/트래커 0건 · 실제 GitHub 공개 및 운영 배포 미실시
+      Universal Software (2026-12-10 GitHub 공개) · MIT License · 외부 CDN/트래커 0건
     </div>
   </footer>
 

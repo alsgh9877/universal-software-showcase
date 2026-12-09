@@ -27,7 +27,9 @@
   }
 
   function render(filter) {
-    const items = filter === 'all' ? PROGRAMS : PROGRAMS.filter((p) => p.category === filter);
+    const items = filter === 'all' ? PROGRAMS
+      : filter === 'pending' ? PROGRAMS.filter((p) => p.status === 'pending')
+      : PROGRAMS.filter((p) => p.category === filter);
     grid.innerHTML = items.map((p) => `
       <article class="card">
         <div class="card-top">
@@ -67,6 +69,17 @@
       </article>
     `).join('');
   }
+
+  // 필터 버튼 개수와 공개 KPI를 데이터에서 계산한다(정적 숫자는 판본이 바뀌면 틀려진다).
+  filterBtns.forEach((btn) => {
+    const f = btn.dataset.filter;
+    const n = f === 'all' ? PROGRAMS.length
+      : f === 'pending' ? PROGRAMS.filter((p) => p.status === 'pending').length
+      : PROGRAMS.filter((p) => p.category === f).length;
+    btn.textContent = btn.textContent.replace(/\s*\(\d+\)$/, '') + ` (${n})`;
+  });
+  const kpi = document.getElementById('kpi-public');
+  if (kpi) kpi.textContent = `${PROGRAMS.filter((p) => p.status === 'ready').length} / ${PROGRAMS.length}`;
 
   let currentFilter = 'all';
   filterBtns.forEach((btn) => {
