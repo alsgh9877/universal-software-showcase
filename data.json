@@ -294,7 +294,7 @@
       "version": "1.0.0",
       "status": "ready",
       "statusLabel": "GitHub 공개",
-      "category": "pwa",
+      "category": "web",
       "deployType": "정적 HTML·JS (서버·설치 불필요, Node 18+ 테스트)",
       "license": "MIT (외부 라이브러리 번들 없음)",
       "zipName": "personal-research-toolkit-1.0.0.zip",
