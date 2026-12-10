@@ -312,6 +312,58 @@
       "sampleTitle": "합성 BibTeX (samples/research_sample.bib)",
       "sampleCode": "@article{synth01,\n  title={중부 내륙 청동기 취락의 수계 입지 (합성 연구)},\n  author={김가상 and 이모의},\n  year={2024}, doi={10.9999/synth.2024.001}\n}",
       "unverified": "macOS Safari, 수천 건 이상 대용량 파일"
+    },
+    {
+      "slug": "personal-knowledge-os",
+      "name": "Personal Knowledge OS",
+      "krName": "개인 지식 관리 OS",
+      "version": "0.3.0",
+      "status": "ready",
+      "statusLabel": "GitHub 공개",
+      "category": "python",
+      "deployType": "Python 3.10+ 패키지 · CLI · 오프라인 정적 HTML UI",
+      "license": "MIT (선택: openpyxl MIT·pypdf BSD-3·python-docx MIT)",
+      "zipName": "personal-knowledge-os-0.3.0.zip",
+      "sha256": "009564f604d83d3695af0d24fde3a69b4fd915c36a23f92efa73a206d3b8b0a1",
+      "size": "94.8 KiB",
+      "tests": "22 / 22 PASS (2026-12-10, 새 가상환경 ZIP 설치·압축본 실행, CI Ubuntu·Windows × Python 3.10~3.13 통과)",
+      "summary": "PC에 흩어진 학술·시험 자료를 읽기 전용으로 색인하고 한국어 검색, 자료 연결 후보, 파일 버전·변경 비교, 학습 현황 대시보드를 제공하는 로컬 도구입니다. 상시 서버 없이 오프라인 HTML 화면을 만듭니다.",
+      "features": [
+        "xlsx·csv·pdf·hwpx·docx·txt·md·json 읽기 전용 색인, SQLite FTS5 한국어 검색(조사 분리·2-gram)",
+        "버전 그룹·완전/유사 중복·Excel 셀 단위 변경 비교, 기준본 보호",
+        "학습 영역 분류를 JSON 도메인 프로필로 교체 가능, 외부 네트워크 호출 0"
+      ],
+      "installUnix": "pip install \".[extractors,dev]\" && pkos --db ./pkos.db index --dir ./자료 --zone research",
+      "installWin": "pip install \".[extractors,dev]\" && pkos --db .\\pkos.db index --dir .\\자료 --zone research",
+      "sampleTitle": "도메인 프로필 (pkos.domain_profile.v1)",
+      "sampleCode": "{\n  \"schema\": \"pkos.domain_profile.v1\",\n  \"domains\": [\"algorithms\", \"databases\"],\n  \"subject_domain_map\": {\"SQL\": \"databases\"},\n  \"domain_keywords\": {\"algorithms\": [\"graph\"]}\n}",
+      "unverified": "실제 외부 도구 어댑터 결합(동봉 어댑터는 합성 예제), macOS"
+    },
+    {
+      "slug": "personal-data-quality-engine",
+      "name": "Personal Data Quality Engine",
+      "krName": "개인 데이터 품질 점검 엔진",
+      "version": "0.1.1",
+      "status": "ready",
+      "statusLabel": "GitHub 공개",
+      "category": "python",
+      "deployType": "Python 3.11+ 패키지 · CLI (런타임 의존성 0)",
+      "license": "MIT",
+      "zipName": "personal-data-quality-engine-0.1.1.zip",
+      "sha256": "3f9e686a659f137655f395ef3629babdebd6181c8f175fdbfe04e4b178938dca",
+      "size": "44.0 KiB",
+      "tests": "7 / 7 PASS (2026-12-10, 새 가상환경 ZIP 설치·압축본 실행, CI Ubuntu·Windows × Python 3.11~3.13 통과)",
+      "summary": "소비·수면·활동·위치·출처 동기화 데이터를 읽기 전용으로 점검해 정합성 오류 후보를 원문 근거와 함께 보여 주는 엔진입니다. 원본은 절대 수정하지 않습니다.",
+      "features": [
+        "KST 자정 경계·원본 시각 보존, 미수집과 실제 0 구분",
+        "승인번호 중복·부분 환불·0원/거절·카드대금 이중계상, 불가능한 위치 이동 탐지",
+        "Markdown 브리핑·대시보드 카드 JSON 출력, 입력 파일 덮어쓰기 차단"
+      ],
+      "installUnix": "pip install . && personal-data-quality fixtures/synthetic_bundle.json --format markdown",
+      "installWin": "pip install . && personal-data-quality fixtures\\synthetic_bundle.json --format markdown",
+      "sampleTitle": "합성 번들 결과 (요약)",
+      "sampleCode": "- 품질 점수: 12/100 (FAIL) · 검토 후보 13건\n- [HIGH] 카드대금 납부와 개별 카드 소비 이중계상 후보 (32,000원)\n- [HIGH] 승인번호 동일 중복 거래 후보 (합성카페 A, 12,000원)",
+      "unverified": "실데이터 규모 성능, macOS"
     }
   ]
 }
