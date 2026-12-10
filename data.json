@@ -286,6 +286,32 @@
       "sampleTitle": "합성 문서 단위 테스트 (tests/unit-test.mjs)",
       "sampleCode": "import { mountHwpViewer } from './src/index.js';\nconst viewer = mountHwpViewer(document.getElementById('viewer'), {\n  maxLiveSvgPages: 15\n});\n// 닫기 시 필수: viewer.destroy();",
       "unverified": "e2e 모바일 브라우저, 실기기 인쇄·대용량(50p+)·암호화 문서"
+    },
+    {
+      "slug": "personal-research-toolkit",
+      "name": "Personal Research Toolkit",
+      "krName": "개인 연구자료 관리 도구",
+      "version": "1.0.0",
+      "status": "ready",
+      "statusLabel": "GitHub 공개",
+      "category": "pwa",
+      "deployType": "정적 HTML·JS (서버·설치 불필요, Node 18+ 테스트)",
+      "license": "MIT (외부 라이브러리 번들 없음)",
+      "zipName": "personal-research-toolkit-1.0.0.zip",
+      "sha256": "f116638a44dfe410b2f199dc8cecfc20403911513b855f8770cdb9b8adea0de5",
+      "size": "64.0 KiB",
+      "tests": "14 / 14 PASS (2026-12-10, Release ZIP 단독 실행, CI Ubuntu·Windows × Node 18·20·22 통과)",
+      "summary": "고고학·역사학 연구자가 브라우저만으로 서지자료, 논문 비평(주장·근거·방법·한계), 인용 관계, 유적 좌표·편년을 관리하는 로컬 도구입니다. QGIS·Zotero와 주고받을 수 있습니다.",
+      "features": [
+        "Excel·CSV·RIS·BibTeX·CSL-JSON 가져오기와 비파괴 중복 탐지(DOI·제목·저자 유사도)",
+        "인용 그래프·주제별 문헌 매트릭스, QGIS CSV/GeoJSON(EPSG:4326)·Zotero 내보내기",
+        "외부 네트워크 호출 0, 데이터는 브라우저 localStorage에만 저장"
+      ],
+      "installUnix": "unzip personal-research-toolkit-1.0.0.zip && open personal-research-toolkit-1.0.0/index.html",
+      "installWin": "ZIP 압축 해제 후 personal-research-toolkit-1.0.0\\index.html 더블클릭",
+      "sampleTitle": "합성 BibTeX (samples/research_sample.bib)",
+      "sampleCode": "@article{synth01,\n  title={중부 내륙 청동기 취락의 수계 입지 (합성 연구)},\n  author={김가상 and 이모의},\n  year={2024}, doi={10.9999/synth.2024.001}\n}",
+      "unverified": "macOS Safari, 수천 건 이상 대용량 파일"
     }
   ]
 }
