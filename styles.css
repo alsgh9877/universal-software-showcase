@@ -108,10 +108,14 @@ button.btn-primary:hover { opacity: 0.92; color: #fff; }
 }
 .pill-ready { background: var(--ok-bg); color: var(--ok-text); }
 .pill-pending { background: var(--warn-bg); color: var(--warn-text); }
+.pill-private { background: var(--surface-2); color: var(--muted); border: 1px solid var(--border); }
 .meta-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; }
 .tag {
   background: var(--surface-2); color: var(--muted); padding: 3px 8px; border-radius: 6px;
 }
+a.tag { text-decoration: none; }
+a.tag:hover { color: var(--accent); }
+.tag-private { border: 1px dashed var(--border); }
 .card ul { margin: 0; padding-left: 18px; font-size: 13px; color: var(--text); }
 .card ul li { margin-bottom: 4px; }
 .unverified-note {
@@ -136,6 +140,23 @@ section.release-spec {
   margin: 36px 0 48px; background: var(--surface); border: 1px solid var(--border);
   border-radius: 16px; padding: 24px; box-shadow: var(--shadow);
 }
+section.contributions {
+  margin: 0 0 36px; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 24px; box-shadow: var(--shadow);
+}
+section.contributions h2 { font-size: 20px; letter-spacing: -0.01em; }
+.contrib-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 18px; margin-top: 14px;
+}
+.contrib-card {
+  background: var(--surface-2); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 18px; display: flex; flex-direction: column; gap: 10px;
+}
+.contrib-card h3 { margin: 0; font-size: 16px; }
+.contrib-card h3 a { color: var(--text); text-decoration: none; }
+.contrib-card h3 a:hover { color: var(--accent); text-decoration: underline; }
+.contrib-card .sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
 table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
 th, td { border-bottom: 1px solid var(--border); padding: 10px 8px; text-align: left; }
 th { color: var(--muted); font-weight: 700; }
@@ -145,5 +166,6 @@ footer {
 }
 @media (max-width: 640px) {
   .grid { grid-template-columns: 1fr; }
+  .contrib-grid { grid-template-columns: 1fr; }
   .hero h2 { font-size: 22px; }
 }

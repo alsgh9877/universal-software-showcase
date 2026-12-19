@@ -214,8 +214,8 @@
       "name": "Universal Korean Writing Reviewer",
       "krName": "Kiwi 한국어 문체 검토기",
       "version": "1.0.0",
-      "status": "ready",
-      "statusLabel": "GitHub 공개",
+      "status": "private",
+      "statusLabel": "Private (비공개)",
       "category": "desktop",
       "deployType": "Python 설치형 & Windows Portable(템플릿)",
       "license": "MIT (kiwipiepy Apache-2.0 등)",
@@ -364,6 +364,52 @@
       "sampleTitle": "합성 번들 결과 (요약)",
       "sampleCode": "- 품질 점수: 12/100 (FAIL) · 검토 후보 13건\n- [HIGH] 카드대금 납부와 개별 카드 소비 이중계상 후보 (32,000원)\n- [HIGH] 승인번호 동일 중복 거래 후보 (합성카페 A, 12,000원)",
       "unverified": "실데이터 규모 성능, macOS"
+    },
+    {
+      "slug": "submission-document-checker",
+      "name": "Submission Document Checker",
+      "krName": "공공 제출서류 사전 점검기",
+      "version": "1.0.0",
+      "status": "ready",
+      "statusLabel": "GitHub 공개",
+      "category": "python",
+      "deployType": "Python 3.12 CLI (Windows)",
+      "license": "MIT (pypdf BSD-3 / Pillow HPND)",
+      "zipName": "submission-document-checker-v1.0.0.zip",
+      "sha256": "6c3d9d5b9e198e598508793c6999bdeb5420259679e8d929da93faac5827ab8e",
+      "size": "49.4 KiB",
+      "tests": "33 / 33 PASS",
+      "summary": "HWPX·PDF 공공 제출서류에서 서명란 누락, 블라인드 위반, 주민등록번호 미가림, 증빙 누락·발급일 경과, 파일명·용량 규칙 위반을 공고별 JSON 규칙으로 자동 점검하는 로컬 도구입니다. 원본 파일은 읽기만 하고 결과는 새 파일로만 출력합니다.",
+      "features": [
+        "미기재·필수항목·서명란·증빙 첨부·마스킹·블라인드·발급일·파일 규칙 8대 범주 점검 (종료 코드 0/1/2)",
+        "블라인드 채용 학교명·금지어 탐지, 주민등록번호 뒷자리·생년월일 노출 점검(보고서에는 가린 형태로만 표시)",
+        "PDF 병합·분할·압축 및 텍스트 층·XMP·양식 필드·주석까지 보는 비가역 마스킹 검증, Windows 내장 한국어 OCR 스캔본 점검(선택)"
+      ],
+      "installUnix": "pip install -r requirements.txt && python presubmit_check.py \"제출할_폴더\" --rules rules/virtual_test.json  # Python 3.12, OCR은 Windows 전용",
+      "installWin": "pip install -r requirements.txt && python presubmit_check.py \"제출할_폴더\" --rules rules\\virtual_test.json",
+      "sampleTitle": "합성 규칙 예시 (rules/virtual_test.json 일부)",
+      "sampleCode": "{\n  \"title\": \"가상 테스트 공고 (실제 기관 아님)\",\n  \"files\": { \"allowed_ext\": [\".pdf\", \".hwpx\", \".jpg\", \".png\"], \"max_file_mb\": 10 },\n  \"attachments\": [{\"name\": \"응시원서\", \"patterns\": [\"*응시원서*\"]}],\n  \"blind\": { \"enabled\": true, \"words\": [\"출신\", \"고향\", \"부친\", \"모친\"] },\n  \"certificates\": { \"files\": [\"*증명서*\"], \"valid_days\": 90 }\n}",
+      "unverified": "다수 공고 일반화 성능, 구형 .hwp 직접 읽기(HWPX·PDF 변환 필요), macOS/Linux 실환경, OCR 오인식·자필 서명·사진/스캔 화질(사람 확인 필요)"
+    }
+  ],
+  "contributions": [
+    {
+      "repo": "SimonAKing/scrcpy-gui",
+      "type": "pull-request",
+      "number": 240,
+      "title": "feat(i18n): add Korean (ko-KR) UI translation",
+      "summary": "한국어(ko-KR) UI 번역 추가 — UI 키 517개 번역, 로케일 감지·저장, 트레이 메뉴 한글화",
+      "status": "merged",
+      "date": "2026-12-19",
+      "url": "https://github.com/SimonAKing/scrcpy-gui/pull/240"
+    },
+    {
+      "repo": "alsgh9877/antigravity-korean-ui",
+      "type": "repository",
+      "title": "Google Antigravity Windows 데스크톱 앱 한글 패치 공개",
+      "summary": "Google Antigravity Windows 데스크톱 앱 한글 패치 공개 (버전·SHA-256 검증, 백업·복원 지원)",
+      "status": "public",
+      "url": "https://github.com/alsgh9877/antigravity-korean-ui"
     }
   ]
 }
