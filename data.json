@@ -278,8 +278,7 @@
       "summary": "브라우저 내 로컬 WebAssembly(rhwp)로 HWP 5.0/HWPX 문서를 서버 전송 없이 렌더링·검색·인쇄하는 뷰어 모듈입니다. 서드파티 엔진과 폰트 라이선스 고지를 패키지 안에 포함합니다.",
       "features": [
         "100% 브라우저 로컬 WASM 처리(외부 업로드 0건) 및 doc.free() 명시적 메모리 해제",
-        "SVG 페이지 렌더링, 좌표 기반 본문 검색 하이라이트, @media print A4 PDF 출력",
-        "후속 조치: 로컬 PC 또는 표준 Drive API로 원본 ZIP 확보 후 Claude Code/OpenCode에서 공개 규격 적용"
+        "SVG 페이지 렌더링, 좌표 기반 본문 검색 하이라이트, @media print A4 PDF 출력"
       ],
       "installUnix": "node tests/unit-test.mjs",
       "installWin": "node tests/unit-test.mjs",
