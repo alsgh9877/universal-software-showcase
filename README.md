@@ -11,3 +11,6 @@ GitHub Pages 정적 배포용 프로젝트 소개 사이트입니다. 외부 CDN
 python3 -m http.server 8090 --bind 127.0.0.1
 ```
 접속: `http://127.0.0.1:8090/`
+
+## 방문 통계
+쿠키를 쓰지 않는 [Simple Analytics](https://www.simpleanalytics.com/) 스크립트(`https://scripts.simpleanalyticscdn.com/latest.js`) 하나만 `index.html`의 `</body>` 직전에 붙어 있습니다. 그 외 외부 CDN·서버 호출은 없습니다.
