@@ -1,6 +1,6 @@
 # Universal Software — 통합 공개 소개 사이트
 
-GitHub Pages 정적 배포용 프로젝트 소개 사이트입니다. 외부 CDN이나 서버 없이 `index.html`만으로 4개 범용 소프트웨어(공개 2 · 비공개 1 · 공개 보류 1)의 기능, 합성 예제, 설치 방법, 향후 GitHub Release 연결 규격, SHA-256 체크섬, 라이선스 및 미검증 항목과 오픈소스 기여 이력(`오픈소스 기여 / Open Source Contributions`)을 통일된 UI로 제공합니다.
+GitHub Pages 정적 배포용 프로젝트 소개 사이트입니다. 외부 CDN이나 서버 없이 `index.html`만으로 7개 범용 소프트웨어(공개 5 · 비공개 1 · 공개 보류 1)의 기능, 합성 예제, 설치 방법, 향후 GitHub Release 연결 규격, SHA-256 체크섬, 라이선스 및 미검증 항목과 오픈소스 기여 이력(`오픈소스 기여 / Open Source Contributions`)을 통일된 UI로 제공합니다.
 
 `data.json`은 `index.html`의 `window.UNIVERSAL_PROGRAMS`·기여 이력과 같은 내용의 데이터 사본입니다.
 

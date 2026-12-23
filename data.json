@@ -28,6 +28,32 @@
       "unverified": "Linux CI 실결과, 실제 외부 사이트 수집, P11/Termux·모바일, GitHub Release 실실행"
     },
     {
+      "slug": "personal-api-hub",
+      "name": "Personal API Hub",
+      "krName": "개인 API 허브",
+      "version": "0.4.0",
+      "status": "ready",
+      "statusLabel": "GitHub 공개",
+      "category": "python",
+      "deployType": "Python · MCP(stdio) · 로컬 캐시",
+      "license": "MIT",
+      "zipName": "personal-api-hub-v0.4.0.zip",
+      "sha256": "4cfd9bcc09a61762465f7de7110b4b2ee80516e4f1b38f303a8bd904f2287b0b",
+      "size": "59.7 KiB",
+      "tests": "63 / 63 PASS (2026-12-10, 깨끗한 가상환경·Release ZIP 기준, CI Ubuntu·Windows 통과)",
+      "summary": "외부 API를 환경변수 이름으로만 등록하고 읽기 전용 GET만 허용하는 게이트웨이입니다. v0.4.0에서 여러 개인 데이터 공급원을 읽기 전용으로 묶는 Live Sync(livesync)와 좌표 없는 OwnTracks 요약 계약을 추가했습니다.",
+      "features": [
+        "키 값 미저장 — 환경변수 이름만 보관, 기본 전부 OFF",
+        "Live Sync: 공급원별 상태·연결 종류·신선도 표시, 좌표성 키 즉시 폐기, 원자 저장",
+        "결정적 오류 즉시 확정으로 첫 실행 19.2초 → 2.4초 (README 성능 기록)"
+      ],
+      "installUnix": "python -m unittest discover -s tests",
+      "installWin": "python -m unittest discover -s tests",
+      "sampleTitle": "등록 도구 예시 (tools.json — 환경변수 이름만)",
+      "sampleCode": "{\n  \"tools\": [\n    {\"name\": \"example.readonly\", \"env\": \"EXAMPLE_API_KEY\", \"enabled\": false}\n  ]\n}",
+      "unverified": "실제 유료 API 연동(기본 OFF 유지), 타인 환경의 개인 공급원 연결"
+    },
+    {
       "slug": "universal-data-reconciler",
       "name": "Universal Data Reconciler",
       "krName": "범용 데이터 대조·검증기",
@@ -78,6 +104,57 @@
       "sampleTitle": "합성 사용자 규칙 예시 (config/custom_rules.example.json)",
       "sampleCode": "{\n  \"rules\": [\n    {\n      \"id\": \"example-filler-1\",\n      \"pattern\": \"에 있어서\",\n      \"is_regex\": false,\n      \"suggestion\": \"에서 / 의 경우 등으로 간결화 검토\"\n    }\n  ]\n}",
       "unverified": "Windows 10/11 실환경 설치·실행, Windows Portable ZIP/EXE 실빌드(미검증 EXE 완료 표기 금지 준수)"
+    },
+    {
+      "slug": "personal-toolbox-hwp-viewer",
+      "name": "Personal Toolbox HWP/HWPX Viewer",
+      "krName": "WASM 기반 HWP/HWPX 웹 뷰어",
+      "version": "1.0.0",
+      "status": "ready",
+      "statusLabel": "GitHub 공개",
+      "category": "web",
+      "deployType": "WASM 기반 웹앱 (@rhwp/core v0.9.2)",
+      "license": "MIT (자체 코드) · vendor 서드파티는 각 원본 고지 유지",
+      "zipName": "personal-toolbox-hwp-viewer-v1.0.0.zip",
+      "sha256": "aab76c7510d2b2aabaf0c3c9ab630d46b42ab7ecfb1d466eadce7e5e890ad051",
+      "size": "11.92 MiB",
+      "tests": "단위 테스트 PASS (합성 hwp 3p/hwpx 4p, rhwp v0.9.2; 2026-12-10 재실행)",
+      "summary": "브라우저 내 로컬 WebAssembly(rhwp)로 HWP 5.0/HWPX 문서를 서버 전송 없이 렌더링·검색·인쇄하는 뷰어 모듈입니다. 서드파티 엔진과 폰트 라이선스 고지를 패키지 안에 포함합니다.",
+      "features": [
+        "100% 브라우저 로컬 WASM 처리(외부 업로드 0건) 및 doc.free() 명시적 메모리 해제",
+        "SVG 페이지 렌더링, 좌표 기반 본문 검색 하이라이트, @media print A4 PDF 출력"
+      ],
+      "installUnix": "node tests/unit-test.mjs",
+      "installWin": "node tests/unit-test.mjs",
+      "sampleTitle": "합성 문서 단위 테스트 (tests/unit-test.mjs)",
+      "sampleCode": "import { mountHwpViewer } from './src/index.js';\nconst viewer = mountHwpViewer(document.getElementById('viewer'), {\n  maxLiveSvgPages: 15\n});\n// 닫기 시 필수: viewer.destroy();",
+      "unverified": "e2e 모바일 브라우저, 실기기 인쇄·대용량(50p+)·암호화 문서"
+    },
+    {
+      "slug": "personal-research-toolkit",
+      "name": "Personal Research Toolkit",
+      "krName": "개인 연구자료 관리 도구",
+      "version": "1.0.0",
+      "status": "ready",
+      "statusLabel": "GitHub 공개",
+      "category": "web",
+      "deployType": "정적 HTML·JS (서버·설치 불필요, Node 18+ 테스트)",
+      "license": "MIT (외부 라이브러리 번들 없음)",
+      "zipName": "personal-research-toolkit-1.0.0.zip",
+      "sha256": "f116638a44dfe410b2f199dc8cecfc20403911513b855f8770cdb9b8adea0de5",
+      "size": "64.0 KiB",
+      "tests": "14 / 14 PASS (2026-12-10, Release ZIP 단독 실행, CI Ubuntu·Windows × Node 18·20·22 통과)",
+      "summary": "고고학·역사학 연구자가 브라우저만으로 서지자료, 논문 비평(주장·근거·방법·한계), 인용 관계, 유적 좌표·편년을 관리하는 로컬 도구입니다. QGIS·Zotero와 주고받을 수 있습니다.",
+      "features": [
+        "Excel·CSV·RIS·BibTeX·CSL-JSON 가져오기와 비파괴 중복 탐지(DOI·제목·저자 유사도)",
+        "인용 그래프·주제별 문헌 매트릭스, QGIS CSV/GeoJSON(EPSG:4326)·Zotero 내보내기",
+        "외부 네트워크 호출 0, 데이터는 브라우저 localStorage에만 저장"
+      ],
+      "installUnix": "unzip personal-research-toolkit-1.0.0.zip && open personal-research-toolkit-1.0.0/index.html",
+      "installWin": "ZIP 압축 해제 후 personal-research-toolkit-1.0.0\\index.html 더블클릭",
+      "sampleTitle": "합성 BibTeX (samples/research_sample.bib)",
+      "sampleCode": "@article{synth01,\n  title={중부 내륙 청동기 취락의 수계 입지 (합성 연구)},\n  author={김가상 and 이모의},\n  year={2024}, doi={10.9999/synth.2024.001}\n}",
+      "unverified": "macOS Safari, 수천 건 이상 대용량 파일"
     },
     {
       "slug": "submission-document-checker",
