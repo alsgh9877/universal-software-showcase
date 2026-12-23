@@ -28,6 +28,32 @@
       "unverified": "Linux CI 실결과, 실제 외부 사이트 수집, P11/Termux·모바일, GitHub Release 실실행"
     },
     {
+      "slug": "universal-multilingual-vocabulary",
+      "name": "Universal Multilingual Vocabulary",
+      "krName": "다국어 자동 단어장",
+      "version": "1.0.0",
+      "status": "ready",
+      "statusLabel": "GitHub 공개",
+      "category": "pwa",
+      "deployType": "GitHub Pages & PWA",
+      "license": "MIT (런타임 외부 의존성 0개)",
+      "zipName": "universal-multilingual-vocabulary-v1.0.0.zip",
+      "sha256": "c802fdc3a8aa4130ee2daac07bd20091d7578abc07e8dba999bd9b4bc9c16455",
+      "size": "71.0 KiB",
+      "tests": "Python 6/6 · JS 9/9 PASS (2026-12-10 사본에서 재실행; Anki 계층 태그 수정 포함)",
+      "summary": "서버와 유료 API 없이 브라우저에서 바로 동작하는 SM-2 간격 반복(SRS) 다국어 단어장·퀴즈·Anki/Excel 동기화 PWA입니다.",
+      "features": [
+        "다국어 단어·발음·예문·태그 관리 및 SM-2 간격 반복 스케줄러",
+        "오프라인 CSV / Excel(.xlsx) / JSON 가져오기 및 Anki 호환 내보내기",
+        "manifest.webmanifest 및 sw.js 기반 오프라인 PWA 캐싱 지원"
+      ],
+      "installUnix": "./scripts/run.sh  # 또는 index.html 직접 열기",
+      "installWin": "scripts\\run.bat  # 또는 index.html 직접 열기",
+      "sampleTitle": "합성 단어장 CSV 예시 (samples/synthetic_multilingual_vocab.csv)",
+      "sampleCode": "term,reading,meaning,language,tags,ease_factor\nephemeral,ɪˈfɛmərəl,일시적인; 덧없는,en,academic;gre,2.5\n一期一会,いちごいちえ,평생 단 한 번의 만남,ja,idiom,2.5\nNachhaltigkeit,naːxhaltɪçkaɪt,지속 가능성,de,essay,2.5",
+      "unverified": "실기기(iOS Safari / Android Chrome) PWA 홈 화면 설치 및 오프라인 재실행 검증"
+    },
+    {
       "slug": "personal-api-hub",
       "name": "Personal API Hub",
       "krName": "개인 API 허브",
