@@ -28,32 +28,6 @@
       "unverified": "실제 발굴보고서 HWPX, 기관별 서식 차이. 다운로드 ZIP은 QGIS 플러그인이며 코어는 저장소에서 설치"
     },
     {
-      "slug": "universal-web-collector",
-      "name": "Universal Web Collector",
-      "krName": "범용 웹 수집·변경 감시기",
-      "version": "2.1.1",
-      "status": "pending",
-      "statusLabel": "공개 보류 (권리 확인 대기)",
-      "category": "python",
-      "deployType": "Python 패키지 · CLI · 로컬 웹 UI",
-      "license": "MIT (beautifulsoup4 MIT 등 의존성 패키지 라이선스)",
-      "zipName": "universal-web-collector-v2.1.1-public.zip",
-      "sha256": "ca07ade81aeba3eb02b03e41857d3de0b96cb5e2c4aac4c35b25a7615feaa8ce",
-      "size": "103.7 KiB",
-      "tests": "24 / 24 PASS (Windows Python 3.12; 기존 검증 기록 재사용)",
-      "summary": "공개 웹 게시판·RSS/Atom·REST API를 로컬에서 수집하고 변경을 감시하는 단일 엔진 도구입니다. 체크포인트와 증분 갱신, 필드별 변경 이력을 SQLite에 저장하고 CSV·구조화 Excel·JSON으로 내보냅니다.",
-      "features": [
-        "공식 API · RSS · Atom · CSS 선택자 어댑터 및 403 비우회 / 429 백오프",
-        "SHA-256 중복 제거, 스냅샷 Diff, 신선도(fresh/stale) 판정 및 JSON/CSV 내보내기",
-        "127.0.0.1 루프백 전용 웹 UI(실행별 무작위 토큰·CSP) 및 fcntl 미사용 교차 플랫폼 설계"
-      ],
-      "installUnix": "./scripts/install.sh && ./scripts/run.sh",
-      "installWin": "scripts\\install.bat && scripts\\run.bat",
-      "sampleTitle": "합성 설정 예시 (config/targets.example.json)",
-      "sampleCode": "{\n  \"targets\": [\n    {\n      \"id\": \"example-rss-feed\",\n      \"url\": \"https://example.org/feed.xml\",\n      \"adapter\": \"rss\",\n      \"interval_minutes\": 60,\n      \"respect_robots_txt\": true\n    }\n  ]\n}",
-      "unverified": "Linux CI 실결과, 실제 외부 사이트 수집, P11/Termux·모바일, GitHub Release 실실행"
-    },
-    {
       "slug": "universal-multilingual-vocabulary",
       "name": "Universal Multilingual Vocabulary",
       "krName": "다국어 자동 단어장",
@@ -130,32 +104,6 @@
       "sampleTitle": "합성 예시 (left.csv / right.csv)",
       "sampleCode": "id,amount\nA,100\nB,200\n---\nid,amount\nA,100\nB,250\n→ NUMERIC_MISMATCH 1건",
       "unverified": "대규모 단일 버킷 전부 불일치 입력(수십 초 소요 가능), macOS"
-    },
-    {
-      "slug": "universal-korean-writing-reviewer",
-      "name": "Universal Korean Writing Reviewer",
-      "krName": "Kiwi 한국어 문체 검토기",
-      "version": "1.0.0",
-      "status": "private",
-      "statusLabel": "Private (비공개)",
-      "category": "desktop",
-      "deployType": "Python 설치형 & Windows Portable(템플릿)",
-      "license": "MIT (kiwipiepy Apache-2.0 등)",
-      "zipName": "universal-korean-writing-reviewer-v1.0.0.zip",
-      "sha256": "f87b4c32a9e639ca71178c85e7d23c028eaec3619fdf57a5aadb9fbdd80d908c",
-      "size": "90.5 KiB",
-      "tests": "10 / 10 PASS (기존 venv 검증 기록 재사용; 코드 무변경)",
-      "summary": "외부 AI 호출 없이 Kiwi 형태소 분석기로 자기소개서·보고서·논문·일반 문서의 16종 문체 규칙, 반복어, 장문, 어휘 다양성을 점검합니다.",
-      "features": [
-        "4종 문서 모드, 사실·수치 보존, 사용자 승인 기반 수정 제안(AI 확률 미표기)",
-        "TXT/MD/DOCX/HWPX/HWP 5.x 텍스트 추출 및 카피킬러 PDF/ZIP 대조",
-        "Claude Code 지적 반영: 순수 ASCII requirements.txt + requirements-dev.txt 추가"
-      ],
-      "installUnix": "./scripts/install.sh && ./scripts/run.sh",
-      "installWin": "scripts\\install.bat && scripts\\run.bat",
-      "sampleTitle": "합성 사용자 규칙 예시 (config/custom_rules.example.json)",
-      "sampleCode": "{\n  \"rules\": [\n    {\n      \"id\": \"example-filler-1\",\n      \"pattern\": \"에 있어서\",\n      \"is_regex\": false,\n      \"suggestion\": \"에서 / 의 경우 등으로 간결화 검토\"\n    }\n  ]\n}",
-      "unverified": "Windows 10/11 실환경 설치·실행, Windows Portable ZIP/EXE 실빌드(미검증 EXE 완료 표기 금지 준수)"
     },
     {
       "slug": "personal-toolbox-hwp-viewer",
