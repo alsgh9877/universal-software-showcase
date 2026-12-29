@@ -2,6 +2,32 @@
   "generatedAt": "2026-12-10",
   "programs": [
     {
+      "slug": "arch-qa-gate",
+      "name": "Arch-QA Gate",
+      "krName": "매장유산 발굴조사 납품물 사전 검수",
+      "version": "0.3.1",
+      "status": "ready",
+      "statusLabel": "대표작 · GitHub 공개",
+      "category": "python",
+      "deployType": "Python CLI · QGIS 플러그인",
+      "license": "코어 MIT · QGIS 플러그인 GPL-3.0-or-later",
+      "zipName": "qgis_arch_qa_mvp-0.3.1.zip",
+      "sha256": "3d9ccd8f00e863a3ff5e91ea8b4641140b9d7f47ecbcbbd3ae78754bc3fd0004",
+      "size": "56.8 KiB",
+      "tests": "111개 PASS (Linux Python 3, 2026-12-29)",
+      "summary": "발굴조사 납품물(보고서 HWPX, 유물대장, 도면·사진, GIS, 층위)을 제출 전에 읽기 전용으로 검수하는 도구입니다. Python 표준 라이브러리만 사용해 인터넷 없이 동작합니다.",
+      "features": [
+        "보고서 HWPX 표의 잔존고와 유물대장 값 대조(0.05cm 허용)",
+        "유물번호 중복·결번, 누락 도면·사진, 가려지지 않은 개인정보 탐지",
+        "좌표계·인코딩 점검과 Harris Matrix 층위 순환 모순 탐지"
+      ],
+      "installUnix": "python3 -m pip install -e . && python3 -m arch_qa_gate.v03 --demo --out report.json",
+      "installWin": "python -m pip install -e . && python -m arch_qa_gate.v03 --demo --out report.json",
+      "sampleTitle": "합성 결함 예제의 검수 결과 일부",
+      "sampleCode": "TABLE_METRIC_MISMATCH  CN-2026-001 잔존고: 대장 12.5cm vs 보고서 표 125.0cm\nSTRAT_CYCLE_CONFLICT   1호_주거지, 2호_수혈, 3호_구상유구 순환 관계\nPRIVACY_MASK_REQUIRED  개인정보 2종 미마스킹",
+      "unverified": "실제 발굴보고서 HWPX, 기관별 서식 차이. 다운로드 ZIP은 QGIS 플러그인이며 코어는 저장소에서 설치"
+    },
+    {
       "slug": "universal-web-collector",
       "name": "Universal Web Collector",
       "krName": "범용 웹 수집·변경 감시기",
